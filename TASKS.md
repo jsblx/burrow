@@ -19,7 +19,7 @@
 | 13 | Restart policy: `burrow/restart.py` (needs 7) | Done; see note below |
 | 14 | Releases, Update now and Go back: `burrow/release.py` (needs 3, 7, 10) | Done; see note below |
 | 15 | Operating-system update settings (`burrow/osupdates.py`) | Done |
-| 16 | Brief not received yet | Not started |
+| 16 | Status page: `burrow/statuspage.py` (needs 7, 10, 14) | Done; see note below |
 | 17 | Remote browser sessions: `burrow/browser.py` (needs 3, 4, 10) | Done; see note below |
 | 18 | Brief not received yet | Not started |
 | 19 | Laptop setup tool, core logic: `burrow/setup_tool.py` (needs 2, 10) | Done |
@@ -55,3 +55,12 @@ file `<archive>.sig`; without them every update is refused. The owner still has
 to make the key pair, and no step so far puts the public key on the card.
 `update` and `go-back` only change the links: whichever step creates burrow's
 services must start them from `opt/burrow/current` and restart them afterwards.
+
+Step 16 note: nothing starts the status page yet. Whoever creates the system
+units must call `statuspage.serve(host, port)` with the node's private network
+address. "Start browser" gives `browser.start()` the address the request came
+from, so `owner_devices` must hold the owner's device addresses for now (or a
+later step must turn addresses into names). Behind a local forwarder every
+request seems to come from the node itself, and the browser is then refused.
+"Update now" installs the newest file in `var/lib/burrow/incoming/` and leaves
+it there; no step so far puts files there.

@@ -18,6 +18,7 @@ from burrow.run import run
 
 _HOME = "opt/burrow"
 _KEY = "etc/burrow/release-key.pem"
+_INCOMING = "var/lib/burrow/incoming"
 _KEEP = 3
 _CHECK_TIMEOUT = 120
 # No leading dot: those names are for work folders in releases/.
@@ -99,6 +100,27 @@ def go_back():
             pass
         return Outcome(False, words.FAILED_GO_BACK)
     return Outcome(True, words.WORKED)
+
+
+def installed():
+    """Return (version, time it was installed), or None without a release."""
+    version = _release("current")
+    if version is None:
+        return None
+    # The folder's time, not the link's: a reverted update rewrites the link.
+    return version, _link("current").stat().st_mtime
+
+
+def incoming():
+    """The newest archive waiting to be installed, or None."""
+    try:
+        found = [(path.stat().st_mtime_ns, path)
+                 for path in paths.p(_INCOMING).iterdir()
+                 if path.is_file() and path.suffix != ".sig"
+                 and not path.name.startswith(".")]
+    except OSError:
+        return None
+    return max(found)[1] if found else None
 
 
 def _says_yes(question, *args):
