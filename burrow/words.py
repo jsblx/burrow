@@ -42,6 +42,7 @@ UPDATE_NOW = "Update now"
 GO_BACK = "Go back"
 
 USAGE = ("usage: python3 -m burrow version | health | checkin | "
+         "light --cycles N | "
          "vpn status|exit-on|exit-off|leave | "
          "setup --dir FOLDER --provider CHOICE --key KEY --node-name NAME "
          "--timezone ZONE [--checkin-url URL] --label MAIN|SPARE")
