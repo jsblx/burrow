@@ -41,6 +41,18 @@ START_BROWSER = "Start browser"
 UPDATE_NOW = "Update now"
 GO_BACK = "Go back"
 
+# The status page.
+APPEAR_AT_HOME = status_line("You appear to be at", "Home")
+LAST_UPDATE = "Last update"
+NO_UPDATE_YET = "none yet"
+VERSION = "Version"
+
+
+def browser_ready(url, password):
+    # No full stop at the end: it could be taken for a part of the password.
+    return f"{WORKED}. Open {url} and use this password: {password}"
+
+
 USAGE = ("usage: python3 -m burrow version | health | checkin | "
          "light --cycles N | "
          "vpn status|exit-on|exit-off|leave | "
@@ -301,6 +313,15 @@ FAILED_NOT_SIGNED_IN = _didnt_work(
 FAILED_NO_CONNECTION = _didnt_work("no connection", _CHECK_NETWORK)
 FAILED_EXIT_OFF = _didnt_work(
     "Home internet is switched off on the box", "Switch it on again")
+
+# The status page, when something is wrong.
+FAILED_PRESS_REFUSED = _didnt_work(
+    "this did not come from a button on the current page",
+    "Open the page again and press the button there",
+)
+FAILED_NO_PAGE = _didnt_work(
+    "there is no page at this address", "Check the address and try again")
+FAILED_ACTION = _didnt_work("something went wrong", _RESTART)
 
 # The comparison record.
 
