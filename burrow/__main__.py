@@ -4,7 +4,7 @@ import time
 
 from burrow import (__version__, browser, checkin, compare, config, firewall,
                     firststart, health, light, release, restart, setup_tool,
-                    statuspage, vpn, words)
+                    standin, statuspage, vpn, words)
 from burrow.run import run
 
 _STATUS_PORT = 80
@@ -71,6 +71,24 @@ def _setup(argv):
         return 1
     print(words.WORKED)
     return 0
+
+
+def _standin(argv):
+    parser = _Parser(add_help=False, allow_abbrev=False)
+    parser.add_argument("--root", required=True)
+    parser.add_argument("--provider", default="fake")
+    try:
+        args = parser.parse_args(argv)
+    except ValueError:
+        return _usage()
+    try:
+        state = standin.set_up(args.root, args.provider)
+    except standin.StandinError as error:
+        print(error)
+        return 1
+    print(words.WORKED)
+    print(state.words)
+    return 0 if state.state == "working" else 1
 
 
 def _number(text):
@@ -259,6 +277,8 @@ def main(argv, sleep=time.sleep):
         return _vpn(VPN_ACTIONS[argv[1]])
     if argv[:1] == ["setup"]:
         return _setup(argv[1:])
+    if argv[:1] == ["standin"]:
+        return _standin(argv[1:])
     if argv[:1] == ["firewall"]:
         return _firewall(argv[1:])
     if argv[:1] == ["light"]:

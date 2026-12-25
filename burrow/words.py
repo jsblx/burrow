@@ -62,7 +62,8 @@ USAGE = ("usage: python3 -m burrow version | health | checkin | first-start | "
          "--timezone ZONE [--checkin-url URL] --label MAIN|SPARE | "
          "compare record CHOICE NUMBER yes|no NOTE [--taps COUNT] | "
          "compare pick | "
-         "update ARCHIVE | go-back")
+         "update ARCHIVE | go-back | "
+         "standin --root FOLDER [--provider CHOICE]")
 
 # The twelve checks used to choose a VPN: a name and what counts as a pass.
 CHECK_JOIN_NAME = "Join the second phone"
@@ -317,6 +318,18 @@ FAILED_SETUP_FILE_MISSING = _didnt_work(
 FAILED_SETUP_FILE_DAMAGED = _didnt_work(
     "the setup file burrow-setup.json cannot be read", _PREPARE_AGAIN)
 FAILED_SETUP_SAVE = _didnt_work("the setup could not be saved", _RESTART)
+
+# The stand-in.
+FAILED_STANDIN_FOLDER = _didnt_work(
+    "this folder cannot be used for the stand-in",
+    "Choose a new folder that you can write to, and try again",
+)
+FAILED_STANDIN_CHOICE = _didnt_work(
+    "there is no VPN choice with that name", "Check the name and try again")
+FAILED_STANDIN_OTHER_CHOICE = _didnt_work(
+    "this folder is already set up with another VPN choice",
+    "Use a new folder",
+)
 
 # Health problems.
 FAILED_SETUP_UNFINISHED = _didnt_work("setup did not finish", _SET_UP_AGAIN)
