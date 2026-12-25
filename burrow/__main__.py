@@ -1,24 +1,23 @@
 import sys
 
-from burrow import __version__, config, vpn
-
-USAGE = ("usage: python3 -m burrow version | "
-         "vpn status|exit-on|exit-off|leave")
+from burrow import __version__, config, vpn, words
 
 
 def _yes(value):
-    return "yes" if value else "no"
+    return words.YES if value else words.NO
 
 
 def _show_status(provider):
     status = provider.status()
-    print(f"Set up: {_yes(status.joined)}")
-    print(f"Connected: {_yes(status.connected)}")
-    print(f"Home internet: {'on' if status.exit_on else 'off'}")
-    for label, value in (("Name", status.name), ("Address", status.address),
-                         ("Note", status.detail)):
+    print(words.status_line(words.SET_UP, _yes(status.joined)))
+    print(words.status_line(words.CONNECTED, _yes(status.connected)))
+    print(words.status_line(words.HOME_INTERNET,
+                            words.ON if status.exit_on else words.OFF))
+    for label, value in ((words.NAME, status.name),
+                         (words.ADDRESS, status.address),
+                         (words.NOTE, status.detail)):
         if value:
-            print(f"{label}: {value}")
+            print(words.status_line(label, value))
 
 
 VPN_ACTIONS = {
@@ -33,9 +32,10 @@ def _vpn(action):
     try:
         action(vpn.get(config.load()["provider"]))
     except (config.ConfigError, vpn.VpnError) as error:
-        print(f"Didn't work: {error}")
+        # Both carry a whole sentence from words.
+        print(error)
         return 1
-    print("Worked")
+    print(words.WORKED)
     return 0
 
 
@@ -45,7 +45,7 @@ def main(argv):
         return 0
     if len(argv) == 2 and argv[0] == "vpn" and argv[1] in VPN_ACTIONS:
         return _vpn(VPN_ACTIONS[argv[1]])
-    print(USAGE, file=sys.stderr)
+    print(words.USAGE, file=sys.stderr)
     return 2
 
 
