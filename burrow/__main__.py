@@ -2,8 +2,8 @@ import argparse
 import sys
 import time
 
-from burrow import (__version__, checkin, config, health, light, setup_tool,
-                    vpn, words)
+from burrow import (__version__, checkin, compare, config, health, light,
+                    setup_tool, vpn, words)
 
 
 def _yes(value):
@@ -69,6 +69,37 @@ def _setup(argv):
     return 0
 
 
+def _number(text):
+    """Return text as a whole number, or unchanged for record() to refuse."""
+    try:
+        return int(text)
+    except ValueError:
+        return text
+
+
+def _compare_record(provider, check_id, answer, note, taps=None):
+    compare.record(provider, _number(check_id), answer == "yes", note,
+                   None if taps is None else _number(taps))
+
+
+def _compare_pick():
+    result = compare.pick()
+    if result.choice == compare.UNDECIDED:
+        print(words.undecided(result.reason))
+    else:
+        print(words.picked(result.choice))
+
+
+def _compare(action, *args):
+    try:
+        action(*args)
+    except compare.CompareError as error:
+        print(error)
+        return 1
+    print(words.WORKED)
+    return 0
+
+
 def _usage():
     print(words.USAGE, file=sys.stderr)
     return 2
@@ -124,6 +155,13 @@ def main(argv, sleep=time.sleep):
         return _setup(argv[1:])
     if argv[:1] == ["light"]:
         return _light(argv[1:], sleep)
+    if argv == ["compare", "pick"]:
+        return _compare(_compare_pick)
+    if (argv[:2] == ["compare", "record"] and len(argv) in (6, 8)
+            and argv[4] in ("yes", "no")
+            and (len(argv) == 6 or argv[6] == "--taps")):
+        # argv[6] is the word --taps itself; the count follows it.
+        return _compare(_compare_record, *argv[2:6], *argv[7:])
     return _usage()
 
 

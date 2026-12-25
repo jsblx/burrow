@@ -22,7 +22,8 @@
 | 17 | Remote browser sessions: `burrow/browser.py` (needs 3, 4, 10) | Done; see note below |
 | 18 | Brief not received yet | Not started |
 | 19 | Laptop setup tool, core logic: `burrow/setup_tool.py` (needs 2, 10) | Done |
-| 20-21 | Briefs not received yet | Not started |
+| 20 | Brief not received yet | Not started |
+| 21 | Comparison record (`burrow/compare.py`; needs 1, 10) | Done; see note below |
 
 Step 10 note: its brief also asks to move the "T7 words" into `burrow/words.py`.
 T7 is step 7, the health model; its words are now in `burrow/words.py`.
@@ -42,3 +43,7 @@ step so far starts it when the node starts or keeps it running.
 Step 13 note: nothing calls the restart policy yet. Whoever adds the node's
 timers must call `restart.check(health.evaluate(now), now)` regularly, for
 example every minute.
+
+Step 21 note: the brief names the twelve checks but gives no pass rules. The
+rules in `burrow/words.py` (`CHECK_..._RULE`) are a draft for the owner to
+confirm before any results are recorded.
