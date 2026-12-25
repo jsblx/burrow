@@ -45,7 +45,67 @@ USAGE = ("usage: python3 -m burrow version | health | checkin | "
          "light --cycles N | "
          "vpn status|exit-on|exit-off|leave | "
          "setup --dir FOLDER --provider CHOICE --key KEY --node-name NAME "
-         "--timezone ZONE [--checkin-url URL] --label MAIN|SPARE")
+         "--timezone ZONE [--checkin-url URL] --label MAIN|SPARE | "
+         "compare record CHOICE NUMBER yes|no NOTE [--taps COUNT] | "
+         "compare pick")
+
+# The twelve checks used to choose a VPN: a name and what counts as a pass.
+CHECK_JOIN_NAME = "Join the second phone"
+CHECK_JOIN_RULE = ("A second phone joins and uses Home internet without help "
+                   "from a technical person.")
+CHECK_HOME_NAME = "Looks like home"
+CHECK_HOME_RULE = ("Away from home with Home internet on, every address that "
+                   "a checking site shows belongs to the home.")
+CHECK_SPEED_NAME = "Speed"
+CHECK_SPEED_RULE = ("Video plays without stopping to load. Write the measured "
+                    "speed in the note.")
+CHECK_SERVER_NAME = "Home to another server and back"
+CHECK_SERVER_RULE = ("The phone switches from Home internet to another server "
+                     "and back, and each time sites see the expected place.")
+CHECK_APP_NAME = "Per-app"
+CHECK_APP_RULE = ("A chosen app uses Home internet while another app uses the "
+                  "phone's own connection.")
+CHECK_OFF_NAME = "Node switched off"
+CHECK_OFF_RULE = ("With the home device off, the phone shows that there is no "
+                  "connection and does not quietly use another one.")
+CHECK_RESTART_NAME = "Node restarted"
+CHECK_RESTART_RULE = ("After the home device restarts, Home internet works "
+                      "again with nobody touching anything.")
+CHECK_WEEK_NAME = "Seven days later"
+CHECK_WEEK_RULE = ("Seven days after setup, Home internet still works and "
+                   "nobody has had to sign in again.")
+CHECK_TV_NAME = "TV app"
+CHECK_TV_RULE = "The TV box joins and plays video through Home internet."
+CHECK_BROWSER_NAME = "Remote browser, owner only"
+CHECK_BROWSER_RULE = ("An owner's device can use the remote browser with the "
+                      "password, and any other device is refused.")
+CHECK_DEVICES_NAME = "Home devices unreachable"
+CHECK_DEVICES_RULE = ("Away from home with Home internet on, no other device "
+                      "at home can be opened.")
+CHECK_BATTERY_NAME = "Idle battery"
+CHECK_BATTERY_RULE = ("With Home internet on and the phone left alone, the "
+                      "battery runs down about as slowly as with it off.")
+
+
+def picked(choice):
+    return f"Choice: {choice}"
+
+
+def undecided(reason):
+    return f"Undecided: {reason}."
+
+
+def reason_neither(first, first_checks, second, second_checks):
+    return ("neither choice has passed every must-pass check. "
+            f"Not yet passed by {first}: {first_checks}. "
+            f"Not yet passed by {second}: {second_checks}")
+
+
+REASON_TIED = ("both passed every must-pass check, with the same number of "
+               "passes and the same number of taps")
+REASON_TAPS_UNEVEN = ("both passed every must-pass check with the same number "
+                      "of passes, and taps were not counted on the same checks "
+                      "for both")
 
 # How a good value for a setting looks, to finish failed_setting_wrong.
 RULE_CHOICE = "must be one of the supported choices"
@@ -200,3 +260,26 @@ FAILED_NOT_SIGNED_IN = _didnt_work(
 FAILED_NO_CONNECTION = _didnt_work("no connection", _CHECK_NETWORK)
 FAILED_EXIT_OFF = _didnt_work(
     "Home internet is switched off on the box", "Switch it on again")
+
+# The comparison record.
+
+_RECORD_AGAIN = "Record the check again"
+
+FAILED_RESULT_CHOICE = _didnt_work(
+    "there is no VPN choice with that name",
+    "Use the same name as in the settings",
+)
+FAILED_RESULT_NUMBER = _didnt_work(
+    "there is no check with that number", "Use a number from 1 to 12")
+FAILED_RESULT_ANSWER = _didnt_work(
+    "the result must be yes or no", _RECORD_AGAIN)
+FAILED_RESULT_NOTE = _didnt_work("the note must be text", _RECORD_AGAIN)
+FAILED_RESULT_TAPS = _didnt_work(
+    "the number of taps must be a whole number, zero or more", _RECORD_AGAIN)
+FAILED_RESULTS_UNREADABLE = _didnt_work(
+    "the results file compare.json cannot be read", _RESTART)
+FAILED_RESULTS_DAMAGED = _didnt_work(
+    "the results file compare.json is damaged",
+    "Move the file away and record the checks again",
+)
+FAILED_RESULTS_SAVE = _didnt_work("the result could not be saved", _RESTART)
