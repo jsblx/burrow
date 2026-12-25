@@ -14,8 +14,16 @@
 | 10 | Plain-words catalogue (needs step 1) | Done; see note below |
 | 11-14 | Briefs not received yet | Not started |
 | 15 | Operating-system update settings (`burrow/osupdates.py`) | Done |
-| 16-21 | Briefs not received yet | Not started |
+| 16 | Brief not received yet | Not started |
+| 17 | Remote browser sessions: `burrow/browser.py` (needs 3, 4, 10) | Done; see note below |
+| 18-21 | Briefs not received yet | Not started |
 
 Step 10 note: its brief also asks to move the "T7 words" into `burrow/words.py`.
 No T7 code is in this repository, so nothing was moved. Whoever builds or
 brings in T7 must put its words in `burrow/words.py`.
+
+Step 17 note: `burrow/browser.py` starts and stops `burrow-browser.service` and
+`burrow-viewer.service`, but no step so far creates those two units. Whoever
+does must make the viewer check passwords against the hash in `session.json`
+and call `browser.touch()` while in use, and must have a timer call
+`browser.reap(time.time())`.

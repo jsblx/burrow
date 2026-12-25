@@ -117,3 +117,14 @@ FAILED_SWITCH_EVERY = _didnt_work(
     "Home internet could not be changed for every device", "Try again")
 FAILED_LEAVE = _didnt_work(
     "this device could not be removed", f"{_CHECK_NETWORK}, then try again")
+
+FAILED_BROWSER_NOT_OWNER = _didnt_work(
+    "this device is not allowed to use the remote browser",
+    "Use one of the owner's devices",
+)
+FAILED_BROWSER_START = _didnt_work(
+    "the remote browser could not be started", _RESTART)
+FAILED_BROWSER_STOP = _didnt_work(
+    "the remote browser could not be stopped and cleared", _RESTART)
+FAILED_BROWSER_SAVE = _didnt_work(
+    "the remote browser could not note that it is in use", _RESTART)
