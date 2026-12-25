@@ -3,7 +3,7 @@ import sys
 import time
 
 from burrow import (__version__, checkin, compare, config, firewall, health,
-                    light, setup_tool, vpn, words)
+                    light, release, setup_tool, vpn, words)
 
 
 def _yes(value):
@@ -154,6 +154,11 @@ def _light(argv, sleep):
     return 0
 
 
+def _release(outcome):
+    print(outcome.message)
+    return 0 if outcome.ok else 1
+
+
 def main(argv, sleep=time.sleep):
     if argv == ["version"]:
         print(__version__)
@@ -177,6 +182,10 @@ def main(argv, sleep=time.sleep):
             and (len(argv) == 6 or argv[6] == "--taps")):
         # argv[6] is the word --taps itself; the count follows it.
         return _compare(_compare_record, *argv[2:6], *argv[7:])
+    if len(argv) == 2 and argv[0] == "update":
+        return _release(release.install(argv[1]))
+    if argv == ["go-back"]:
+        return _release(release.go_back())
     return _usage()
 
 

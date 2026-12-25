@@ -6,7 +6,6 @@ files into a folder that already exists, normally the mounted card.
 import json
 import os
 import tempfile
-from pathlib import Path
 from typing import NamedTuple
 
 from burrow import config, paths, vpn, words
@@ -80,7 +79,7 @@ def prepare(mount_dir, provider, key, node_name, timezone, checkin_url, label):
     # An empty name would otherwise mean the current folder.
     if not str(mount_dir):
         raise SetupError(words.FAILED_CARD_MISSING)
-    folder = _under_root(mount_dir)
+    folder = paths.under_root(mount_dir)
     # Never created: a missing folder means that the card is not there.
     if not folder.is_dir():
         raise SetupError(words.FAILED_CARD_MISSING)
@@ -110,14 +109,6 @@ def steps():
         Step(words.STEP_FINISH, words.STEP_FINISH_WORKED,
              words.FAILED_CARD_REMOVE),
     ]
-
-
-def _under_root(folder):
-    """A folder already under the root is kept; any other is moved there."""
-    folder = Path(os.path.abspath(folder))
-    if folder.is_relative_to(os.path.abspath(paths.root())):
-        return folder
-    return paths.p(folder)
 
 
 def _marker(folder, label):

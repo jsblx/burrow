@@ -48,7 +48,8 @@ USAGE = ("usage: python3 -m burrow version | health | checkin | "
          "setup --dir FOLDER --provider CHOICE --key KEY --node-name NAME "
          "--timezone ZONE [--checkin-url URL] --label MAIN|SPARE | "
          "compare record CHOICE NUMBER yes|no NOTE [--taps COUNT] | "
-         "compare pick")
+         "compare pick | "
+         "update ARCHIVE | go-back")
 
 # The twelve checks used to choose a VPN: a name and what counts as a pass.
 CHECK_JOIN_NAME = "Join the second phone"
@@ -131,6 +132,32 @@ FAILED_UPDATE = _didnt_work(
     "the update could not be installed, so the old version is still in use",
     "Wait a while, then press Update now again",
 )
+FAILED_UPDATE_MISSING = _didnt_work(
+    "the update file was not found",
+    "Check the name of the file and try again",
+)
+FAILED_UPDATE_REFUSED = _didnt_work(
+    "the update could not be proven genuine, so nothing changed",
+    "Get the update and its signature file again and try again",
+)
+FAILED_UPDATE_UNUSABLE = _didnt_work(
+    "the update file is not a proper update, so nothing changed",
+    "Get the update again and try again",
+)
+FAILED_UPDATE_SAME = _didnt_work(
+    "this version is already in use", "Choose a different version")
+FAILED_UPDATE_REVERTED = _didnt_work(
+    "Failed, nothing changed",
+    "The old version is still in use. Wait a while, then try again",
+)
+FAILED_UPDATE_STUCK = _didnt_work(
+    "the update failed and the old version could not be put back",
+    "Press Go back. If that does not help, use the SPARE card",
+)
+FAILED_NO_PREVIOUS = _didnt_work(
+    "there is no earlier version to go back to", "Keep using this version")
+FAILED_GO_BACK = _didnt_work(
+    "the earlier version could not be put back", _RESTART)
 FAILED_NOT_SET_UP = _didnt_work(
     "Home internet is not set up yet",
     "Run first-time setup",
