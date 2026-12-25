@@ -1,0 +1,4 @@
+# assumed format, replace with a real capture
+Account Information:
+Email Address: owner@example.com
+VPN Service: Active

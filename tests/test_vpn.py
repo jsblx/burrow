@@ -126,12 +126,16 @@ def test_unknown_provider(name):
         vpn.get(name)
 
 
-@pytest.mark.parametrize(
-    "name",
-    [name for name in vpn.PROVIDERS if name not in ("fake", "tailscale")])
-def test_provider_not_built_yet(name):
+@pytest.mark.parametrize("name", vpn.PROVIDERS)
+def test_every_provider_is_built(name):
+    assert isinstance(vpn.get(name), vpn.Provider)
+
+
+def test_provider_not_built_yet(monkeypatch):
+    # Every listed provider is built, so list one that is not.
+    monkeypatch.setattr(vpn, "PROVIDERS", (*vpn.PROVIDERS, "later"))
     with pytest.raises(vpn.VpnError, match="not ready"):
-        vpn.get(name)
+        vpn.get("later")
 
 
 def test_commands():
@@ -158,7 +162,9 @@ def test_commands():
 
 
 @pytest.mark.parametrize("settings", [None, "nordvpn"])
-def test_command_failure_is_plain(root, settings):
+def test_command_failure_is_plain(root, monkeypatch, settings):
+    # An empty PATH, so that a real VPN program on this machine is not used.
+    monkeypatch.setenv("PATH", str(root))
     if settings:
         config.save({**SETTINGS, "provider": settings})
     else:

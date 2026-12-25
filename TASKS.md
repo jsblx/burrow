@@ -9,7 +9,8 @@
 | 3 | Command runner and fake-tool helper | Done |
 | 4 | VPN boundary and fake provider (needs 2, 3) | Done |
 | 5 | Tailscale provider (needs 4) | Done |
-| 6-9 | Briefs not received yet | Not started |
+| 6 | NordVPN Meshnet provider (needs 4); real output not captured yet | Done |
+| 7-9 | Briefs not received yet | Not started |
 | 10 | Plain-words catalogue (needs step 1) | Done; see note below |
 | 11-14 | Briefs not received yet | Not started |
 | 15 | Operating-system update settings (`burrow/osupdates.py`) | Done |

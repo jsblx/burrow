@@ -14,6 +14,9 @@ def get(name):
     if name == "tailscale":
         from burrow.vpn.tailscale import TailscaleProvider
         return TailscaleProvider()
+    if name == "nordvpn":
+        from burrow.vpn.nordvpn import NordvpnProvider
+        return NordvpnProvider()
     if name in PROVIDERS:
         raise VpnError(words.FAILED_CHOICE_NOT_READY)
     raise VpnError(words.FAILED_CHOICE_UNKNOWN)
