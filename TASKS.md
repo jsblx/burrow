@@ -17,7 +17,7 @@
 | 11 | Brief not received yet | Not started |
 | 12 | Firewall rules, IPv4 and IPv6: `burrow/firewall.py` and the `firewall` command (needs step 2) | Done |
 | 13 | Restart policy: `burrow/restart.py` (needs 7) | Done; see note below |
-| 14 | Brief not received yet | Not started |
+| 14 | Releases, Update now and Go back: `burrow/release.py` (needs 3, 7, 10) | Done; see note below |
 | 15 | Operating-system update settings (`burrow/osupdates.py`) | Done |
 | 16 | Brief not received yet | Not started |
 | 17 | Remote browser sessions: `burrow/browser.py` (needs 3, 4, 10) | Done; see note below |
@@ -48,3 +48,10 @@ example every minute.
 Step 21 note: the brief names the twelve checks but gives no pass rules. The
 rules in `burrow/words.py` (`CHECK_..._RULE`) are a draft for the owner to
 confirm before any results are recorded.
+
+Step 14 note: the brief left open how `update` proves an archive genuine. It
+uses `openssl` with a public key at `etc/burrow/release-key.pem` and a signature
+file `<archive>.sig`; without them every update is refused. The owner still has
+to make the key pair, and no step so far puts the public key on the card.
+`update` and `go-back` only change the links: whichever step creates burrow's
+services must start them from `opt/burrow/current` and restart them afterwards.
