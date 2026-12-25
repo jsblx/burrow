@@ -2,7 +2,8 @@ import argparse
 import sys
 import time
 
-from burrow import __version__, config, health, setup_tool, vpn, words
+from burrow import (__version__, checkin, config, health, setup_tool, vpn,
+                    words)
 
 
 def _yes(value):
@@ -79,12 +80,31 @@ def _health():
     return 0 if result.state == "working" else 1
 
 
+def _checkin():
+    try:
+        cfg = config.load()
+    except config.ConfigError as error:
+        print(error)
+        return 1
+    url = checkin.build(cfg, health.evaluate(time.time()))
+    if url is None:
+        print(words.CHECKIN_NOT_SET_UP)
+        return 0
+    if not checkin.send(url):
+        print(words.FAILED_CHECKIN)
+        return 1
+    print(words.WORKED)
+    return 0
+
+
 def main(argv):
     if argv == ["version"]:
         print(__version__)
         return 0
     if argv == ["health"]:
         return _health()
+    if argv == ["checkin"]:
+        return _checkin()
     if len(argv) == 2 and argv[0] == "vpn" and argv[1] in VPN_ACTIONS:
         return _vpn(VPN_ACTIONS[argv[1]])
     if argv[:1] == ["setup"]:

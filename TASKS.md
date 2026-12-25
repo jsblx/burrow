@@ -11,7 +11,8 @@
 | 5 | Tailscale provider (needs 4) | Done |
 | 6 | NordVPN Meshnet provider (needs 4); real output not captured yet | Done |
 | 7 | Health model: `burrow/health.py` (needs 4) | Done |
-| 8-9 | Briefs not received yet | Not started |
+| 8 | Brief not received yet | Not started |
+| 9 | Check-in: `burrow/checkin.py` (needs 7) | Done; see note below |
 | 10 | Plain-words catalogue (needs step 1) | Done; see note below |
 | 11-14 | Briefs not received yet | Not started |
 | 15 | Operating-system update settings (`burrow/osupdates.py`) | Done |
@@ -29,3 +30,6 @@ Step 17 note: `burrow/browser.py` starts and stops `burrow-browser.service` and
 does must make the viewer check passwords against the hash in `session.json`
 and call `browser.touch()` while in use, and must have a timer call
 `browser.reap(time.time())`.
+
+Step 9 note: `python3 -m burrow checkin` sends one check-in. No step so far
+runs it every hour; whoever creates the system units must add that timer.
