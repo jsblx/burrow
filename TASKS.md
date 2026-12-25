@@ -23,7 +23,7 @@
 | 17 | Remote browser sessions: `burrow/browser.py` (needs 3, 4, 10) | Done; see note below |
 | 18 | Service files: systemd units in `system/` and the `watch` command (needs 8, 9, 11, 13, 16, 17) | Done; see note below |
 | 19 | Laptop setup tool, core logic: `burrow/setup_tool.py` (needs 2, 10) | Done |
-| 20 | Brief not received yet | Not started |
+| 20 | Stand-in harness: `burrow/standin.py` and the `standin` command (needs 11, 13, 14, 16, 17) | Done; see note below |
 | 21 | Comparison record (`burrow/compare.py`; needs 1, 10) | Done; see note below |
 
 Step 10 note: its brief also asks to move the "T7 words" into `burrow/words.py`.
@@ -70,3 +70,8 @@ addresses for now (or a later step must turn addresses into names). Behind a loc
 request seems to come from the node itself, and the browser is then refused.
 "Update now" installs the newest file in `var/lib/burrow/incoming/` and leaves
 it there; no step so far puts files there.
+
+Step 20 note: the text for `docs/standin.md` is in `docs/changes/JV-258.md`,
+to be folded into the pages later. The run inside a Linux machine on a Mac with
+a real VPN has not been tried; it needs the owner's Mac, accounts and keys.
+`tests/test_standin_page.py` checks which folder the commands on that page use.
