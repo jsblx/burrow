@@ -6,4 +6,5 @@
 |------|------|--------|
 | 1 | Skeleton and test runner | Done |
 | 2 | Configuration: load and save `etc/burrow/config.json` | Done |
-| 3-21 | Briefs not received yet | Not started |
+| 3 | Command runner and fake-tool helper | Done |
+| 4-21 | Briefs not received yet | Not started |
