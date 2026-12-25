@@ -25,7 +25,7 @@ LABELS = {"/browser/start": "Start browser", "/update": "Update now",
 def root(tmp_path, monkeypatch):
     monkeypatch.setenv("BURROW_ROOT", str(tmp_path))
     config.save({"provider": "fake", "node_name": "home-1",
-                 "timezone": "Europe/Helsinki", "checkin_url": "",
+                 "timezone": "UTC", "checkin_url": "",
                  "owner_devices": [OWNER]})
     set_health(monkeypatch, health._WORKING)
     return tmp_path
@@ -143,8 +143,14 @@ def test_version_and_update_time_without_a_release():
 def test_version_and_update_time_of_the_release_in_use(root):
     put_release(root)
     shown = lines(page())
-    assert "Last update: 15 January 2027, 10:00" in shown
+    assert "Last update: 15 January 2027, 08:00" in shown
     assert "Version: 1.2.3" in shown
+
+
+def test_update_time_is_in_the_time_zone_of_the_settings(root):
+    put_release(root)
+    config.save({**config.load(), "timezone": "Asia/Tokyo"})
+    assert "Last update: 15 January 2027, 17:00" in lines(page())
 
 
 @pytest.mark.parametrize("zone", ["Nowhere/Atall", "../etc", None])

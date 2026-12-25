@@ -90,5 +90,29 @@ It must be usable, movable and recoverable by a non-technical person.
 
 ## Not testable here (needs the owner)
 Real accounts and keys, real command-line output of both VPN tools, phones,
-TV box, the Mac stand-in, the Pi itself (power cuts, card wear, watchdog,
+TV box, a stand-in computer, the Pi itself (power cuts, card wear, watchdog,
 speed, browser smoothness).
+
+## Still open
+- Installing: nothing yet copies the units in `system/` and `browser.env` to
+  the card, enables the units, or makes the first `opt/burrow/current` link
+  that they start from. The units have not been loaded by a real systemd.
+- Remote browser: the browser and viewer commands are to be chosen on real
+  hardware. Their units run as root, as no other user is set up; decide the
+  user when choosing the commands. No command offers the password check or
+  `browser.touch()` to an outside program yet.
+- Update signatures: "Update now" uses `openssl` with the public key
+  `etc/burrow/release-key.pem` and the signature file `<archive>.sig`, and
+  refuses every update without them. The key pair has not been made, and
+  nothing puts the public key on the card.
+- Update files: "Update now" on the status page installs the newest file in
+  `var/lib/burrow/incoming/`; nothing puts files there yet.
+- Owner devices: "Start browser" compares the address a request came from with
+  `owner_devices`, so that list must hold device addresses until something
+  turns addresses into names. Behind a local forwarder every request seems to
+  come from the node itself, and the browser is then refused.
+- Comparison: the pass rules of the twelve checks (`CHECK_..._RULE` in
+  `burrow/words.py`) are a draft, to be confirmed before results are recorded.
+- NordVPN: the command lines and output are assumed from documentation; the
+  samples in `tests/fixtures/nordvpn/` are not real captures.
+- Stand-in: a run inside a Linux machine with a real VPN has not been tried.

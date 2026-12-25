@@ -8,7 +8,7 @@ from burrow import osupdates
 CFG = {
     "provider": "fake",
     "node_name": "home-1",
-    "timezone": "Europe/Helsinki",
+    "timezone": "UTC",
     "checkin_url": "",
     "owner_devices": [],
 }

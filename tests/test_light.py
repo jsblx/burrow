@@ -106,7 +106,7 @@ def test_command_plays_the_cycles_with_the_given_sleep(root):
 
 def test_each_cycle_follows_the_health_of_that_moment(root):
     config.save({"provider": "fake", "node_name": "home-1",
-                 "timezone": "Europe/Helsinki", "checkin_url": ""})
+                 "timezone": "UTC", "checkin_url": ""})
     (root / "var/lib/burrow").mkdir(parents=True)
     (root / "var/lib/burrow/first-start.done").write_text("", encoding="ascii")
     provider = vpn.get("fake")

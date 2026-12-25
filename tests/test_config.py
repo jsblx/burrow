@@ -7,7 +7,7 @@ from burrow import config
 GOOD = {
     "provider": "fake",
     "node_name": "home-1",
-    "timezone": "Europe/Helsinki",
+    "timezone": "UTC",
     "checkin_url": "https://example.invalid/ping",
     "owner_devices": ["phone", "laptop"],
 }

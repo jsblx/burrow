@@ -15,7 +15,7 @@ SETUP = {
     "provider": "fake",
     "key": KEY,
     "node_name": "home-1",
-    "timezone": "Europe/Helsinki",
+    "timezone": "UTC",
     "checkin_url": "https://example.invalid/ping",
 }
 
@@ -74,7 +74,7 @@ def test_success(root):
 
 def test_reads_what_the_setup_tool_writes(root):
     setup_tool.prepare("/boot/firmware", "fake", KEY, "home-2",
-                       "Europe/Helsinki", "", "MAIN")
+                       "UTC", "", "MAIN")
     assert firststart.run_first_start() == words.WORKED
     assert_finished(root)
     assert vpn.get("fake").status().name == "home-2"

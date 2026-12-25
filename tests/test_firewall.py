@@ -161,8 +161,8 @@ def test_vpn_opens_only_global_ipv6_addresses(dst):
 
 @pytest.mark.parametrize("state", ["new", "established"])
 def test_home_ipv6_prefix_stays_blocked_when_it_changes(state):
-    before, after = "2001:db8:1:2::/64", "2a02:8000:77:1::/64"
-    old_device, new_device = "2001:db8:1:2::20", "2a02:8000:77:1::20"
+    before, after = "2001:db8:1:2::/64", "2001:db8:77:1::/64"
+    old_device, new_device = "2001:db8:1:2::20", "2001:db8:77:1::20"
     assert from_vpn(old_device, home=before, ct=state) == "drop"
     # The same rules, not loaded again, after the provider gave a new prefix.
     assert from_vpn(new_device, home=after, ct=state) == "drop"

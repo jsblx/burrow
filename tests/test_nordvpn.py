@@ -8,7 +8,8 @@ from burrow import vpn, words
 from faketool import make_tool
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "nordvpn"
-HEADER = "# assumed format, replace with a real capture\n"
+HEADER = ("# assumed format, replace with a real capture that has all "
+          "personal values changed\n")
 TOKEN = "s3cret-token-0123456789abcdef"
 LIST = ("meshnet", "peer", "list")
 ROUTING = ("meshnet", "peer", "routing")
