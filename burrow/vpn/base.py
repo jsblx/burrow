@@ -4,7 +4,7 @@ from dataclasses import dataclass
 
 
 class VpnError(Exception):
-    """A VPN action failed. The message is plain words a person can read."""
+    """A VPN action failed. The message comes from burrow.words."""
 
 
 @dataclass

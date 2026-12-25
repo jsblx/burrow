@@ -1,4 +1,5 @@
 """The VPN boundary. Only this package may name a VPN vendor."""
+from burrow import words
 from burrow.vpn.base import Provider, VpnError, VpnStatus
 
 PROVIDERS = ("fake", "tailscale", "nordvpn")
@@ -14,7 +15,5 @@ def get(name):
         from burrow.vpn.tailscale import TailscaleProvider
         return TailscaleProvider()
     if name in PROVIDERS:
-        raise VpnError("This VPN choice is not ready yet. "
-                       "Choose another one in the settings.")
-    raise VpnError("The settings name a VPN choice that does not exist. "
-                   "Choose another one in the settings.")
+        raise VpnError(words.FAILED_CHOICE_NOT_READY)
+    raise VpnError(words.FAILED_CHOICE_UNKNOWN)

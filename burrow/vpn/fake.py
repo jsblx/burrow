@@ -8,12 +8,11 @@ import json
 import os
 import tempfile
 
-from burrow import paths
+from burrow import paths, words
 from burrow.vpn.base import Provider, VpnError, VpnStatus
 
 _PATH = "var/lib/burrow/fake-vpn.json"
 _ADDRESS = "100.64.0.1"
-_NOT_JOINED = "Home internet is not set up yet. Run first-time setup."
 
 
 def _read():
@@ -24,8 +23,7 @@ def _read():
     except (OSError, ValueError, RecursionError):
         state = None
     if not isinstance(state, dict):
-        raise VpnError("The saved connection details are damaged. "
-                       "Set up this device again.")
+        raise VpnError(words.FAILED_DETAILS_DAMAGED)
     return state
 
 
@@ -43,14 +41,13 @@ def _write(state):
             os.unlink(temp)
             raise
     except OSError:
-        raise VpnError("The connection details could not be saved. "
-                       "Restart the device and try again.") from None
+        raise VpnError(words.FAILED_DETAILS_SAVE) from None
 
 
 def _joined_state():
     state = _read()
     if state.get("joined") is not True:
-        raise VpnError(_NOT_JOINED)
+        raise VpnError(words.FAILED_NOT_SET_UP)
     return state
 
 
@@ -60,8 +57,7 @@ class FakeProvider(Provider):
         from burrow import config
 
         if not isinstance(key, str) or not key.startswith("fake-"):
-            raise VpnError("The setup key was not accepted. "
-                           "Make a new key and try again.")
+            raise VpnError(words.FAILED_SETUP_KEY)
         try:
             name = config.load()["node_name"]
         except config.ConfigError as error:
@@ -74,7 +70,7 @@ class FakeProvider(Provider):
     def status(self):
         state = _read()
         if state.get("joined") is not True:
-            return VpnStatus(False, False, False, "", "", _NOT_JOINED)
+            return VpnStatus(False, False, False, "", "", words.NOT_SET_UP)
         connected = state.get("down") is not True
         return VpnStatus(
             joined=True,
@@ -82,8 +78,7 @@ class FakeProvider(Provider):
             exit_on=state.get("exit_on") is True,
             name=state.get("name", ""),
             address=_ADDRESS,
-            detail="" if connected else
-            "No connection. Check the network cable and the router.",
+            detail="" if connected else words.NO_CONNECTION,
         )
 
     def set_exit(self, on):
@@ -94,8 +89,7 @@ class FakeProvider(Provider):
     def publish(self, port):
         state = _joined_state()
         if type(port) is not int or not 1 <= port <= 65535:
-            raise VpnError("The page could not be shared. "
-                           "Restart the device and try again.")
+            raise VpnError(words.FAILED_SHARE)
         return f"http://{state.get('name', '')}.fake:{port}"
 
     def leave(self):

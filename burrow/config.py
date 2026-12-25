@@ -1,13 +1,13 @@
 """Read and write etc/burrow/config.json.
 
-ConfigError messages are plain words and never repeat the bad value.
+ConfigError messages come from burrow.words and never repeat the bad value.
 """
 import json
 import os
 import re
 import tempfile
 
-from burrow import paths
+from burrow import paths, words
 from burrow.vpn import PROVIDERS
 
 _PATH = "etc/burrow/config.json"
@@ -25,23 +25,23 @@ def _is_text(value):
 _FIELDS = {
     "provider": (
         lambda v: _is_text(v) and v in PROVIDERS,
-        "must be one of the supported choices",
+        words.RULE_CHOICE,
     ),
     "node_name": (
         lambda v: _is_text(v) and re.fullmatch(r"[a-z0-9-]{1,30}", v) is not None,
-        "must be 1 to 30 small letters (a-z), digits or hyphens",
+        words.RULE_NODE_NAME,
     ),
     "timezone": (
         lambda v: _is_text(v) and v != "",
-        "must be text and must not be empty",
+        words.RULE_TEXT,
     ),
     "checkin_url": (
         lambda v: _is_text(v) and (v == "" or v.startswith("https://")),
-        "must be empty or start with https://",
+        words.RULE_URL,
     ),
     "owner_devices": (
         lambda v: isinstance(v, list) and all(_is_text(item) for item in v),
-        "must be a list of text entries",
+        words.RULE_TEXT_LIST,
     ),
 }
 
@@ -49,13 +49,13 @@ _FIELDS = {
 def _validated(cfg):
     """Return a copy of cfg with defaults filled in, or raise ConfigError."""
     if not isinstance(cfg, dict):
-        raise ConfigError("The settings must be a set of named fields.")
+        raise ConfigError(words.FAILED_SETTINGS_FIELDS)
     cfg = {"owner_devices": [], **cfg}
     for name, (is_good, rule) in _FIELDS.items():
         if name not in cfg:
-            raise ConfigError(f"The setting '{name}' is missing.")
+            raise ConfigError(words.failed_setting_missing(name))
         if not is_good(cfg[name]):
-            raise ConfigError(f"The setting '{name}' {rule}.")
+            raise ConfigError(words.failed_setting_wrong(name, rule))
     return cfg
 
 
@@ -65,11 +65,11 @@ def load():
         text = paths.p(_PATH).read_text(encoding="utf-8")
         data = json.loads(text)
     except FileNotFoundError:
-        raise ConfigError("The settings file config.json is missing.") from None
+        raise ConfigError(words.FAILED_SETTINGS_MISSING) from None
     except OSError:
-        raise ConfigError("The settings file config.json cannot be read.") from None
+        raise ConfigError(words.FAILED_SETTINGS_UNREADABLE) from None
     except (ValueError, RecursionError):
-        raise ConfigError("The settings file config.json is damaged.") from None
+        raise ConfigError(words.FAILED_SETTINGS_DAMAGED) from None
     return _validated(data)
 
 

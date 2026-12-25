@@ -1,4 +1,5 @@
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -164,7 +165,8 @@ def test_command_failure_is_plain(root, settings):
         (root / "etc" / "burrow" / "config.json").unlink()
     result = cli("status")
     assert result.returncode == 1
-    assert result.stdout.startswith("Didn't work: ")
+    # One whole failure message: what went wrong, then what to do.
+    assert re.fullmatch(r"Didn't work: [^\n]+?\. [^\n]+\.\n", result.stdout)
     assert result.stderr == ""
 
 

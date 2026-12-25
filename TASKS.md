@@ -9,6 +9,12 @@
 | 3 | Command runner and fake-tool helper | Done |
 | 4 | VPN boundary and fake provider (needs 2, 3) | Done |
 | 5 | Tailscale provider (needs 4) | Done |
-| 6-14 | Briefs not received yet | Not started |
+| 6-9 | Briefs not received yet | Not started |
+| 10 | Plain-words catalogue (needs step 1) | Done; see note below |
+| 11-14 | Briefs not received yet | Not started |
 | 15 | Operating-system update settings (`burrow/osupdates.py`) | Done |
 | 16-21 | Briefs not received yet | Not started |
+
+Step 10 note: its brief also asks to move the "T7 words" into `burrow/words.py`.
+No T7 code is in this repository, so nothing was moved. Whoever builds or
+brings in T7 must put its words in `burrow/words.py`.
