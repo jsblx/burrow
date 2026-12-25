@@ -41,7 +41,7 @@ START_BROWSER = "Start browser"
 UPDATE_NOW = "Update now"
 GO_BACK = "Go back"
 
-USAGE = ("usage: python3 -m burrow version | health | "
+USAGE = ("usage: python3 -m burrow version | health | checkin | "
          "vpn status|exit-on|exit-off|leave | "
          "setup --dir FOLDER --provider CHOICE --key KEY --node-name NAME "
          "--timezone ZONE [--checkin-url URL] --label MAIN|SPARE")
@@ -133,6 +133,10 @@ FAILED_BROWSER_STOP = _didnt_work(
     "the remote browser could not be stopped and cleared", _RESTART)
 FAILED_BROWSER_SAVE = _didnt_work(
     "the remote browser could not note that it is in use", _RESTART)
+
+CHECKIN_NOT_SET_UP = f"{WORKED}. Check-in is not set up, so nothing was sent."
+FAILED_CHECKIN = _didnt_work(
+    "the check-in could not be sent", f"{_CHECK_NETWORK}, then try again")
 
 # The laptop setup tool.
 
