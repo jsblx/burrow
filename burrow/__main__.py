@@ -2,8 +2,8 @@ import argparse
 import sys
 import time
 
-from burrow import (__version__, checkin, config, health, setup_tool, vpn,
-                    words)
+from burrow import (__version__, checkin, config, health, light, setup_tool,
+                    vpn, words)
 
 
 def _yes(value):
@@ -97,7 +97,20 @@ def _checkin():
     return 0
 
 
-def main(argv):
+def _light(argv, sleep):
+    parser = _Parser(add_help=False, allow_abbrev=False)
+    parser.add_argument("--cycles", type=int, required=True)
+    try:
+        args = parser.parse_args(argv)
+    except ValueError:
+        return _usage()
+    if args.cycles < 0:
+        return _usage()
+    light.play(args.cycles, sleep)
+    return 0
+
+
+def main(argv, sleep=time.sleep):
     if argv == ["version"]:
         print(__version__)
         return 0
@@ -109,6 +122,8 @@ def main(argv):
         return _vpn(VPN_ACTIONS[argv[1]])
     if argv[:1] == ["setup"]:
         return _setup(argv[1:])
+    if argv[:1] == ["light"]:
+        return _light(argv[1:], sleep)
     return _usage()
 
 

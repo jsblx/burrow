@@ -11,7 +11,7 @@
 | 5 | Tailscale provider (needs 4) | Done |
 | 6 | NordVPN Meshnet provider (needs 4); real output not captured yet | Done |
 | 7 | Health model: `burrow/health.py` (needs 4) | Done |
-| 8 | Brief not received yet | Not started |
+| 8 | Light signals: `burrow/light.py` (needs 7) | Done; see note below |
 | 9 | Check-in: `burrow/checkin.py` (needs 7) | Done; see note below |
 | 10 | Plain-words catalogue (needs step 1) | Done; see note below |
 | 11-14 | Briefs not received yet | Not started |
@@ -33,3 +33,6 @@ and call `browser.touch()` while in use, and must have a timer call
 
 Step 9 note: `python3 -m burrow checkin` sends one check-in. No step so far
 runs it every hour; whoever creates the system units must add that timer.
+
+Step 8 note: `python3 -m burrow light --cycles N` plays N cycles and stops. No
+step so far starts it when the node starts or keeps it running.
