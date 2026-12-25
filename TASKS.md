@@ -16,7 +16,9 @@
 | 15 | Operating-system update settings (`burrow/osupdates.py`) | Done |
 | 16 | Brief not received yet | Not started |
 | 17 | Remote browser sessions: `burrow/browser.py` (needs 3, 4, 10) | Done; see note below |
-| 18-21 | Briefs not received yet | Not started |
+| 18 | Brief not received yet | Not started |
+| 19 | Laptop setup tool, core logic: `burrow/setup_tool.py` (needs 2, 10) | Done |
+| 20-21 | Briefs not received yet | Not started |
 
 Step 10 note: its brief also asks to move the "T7 words" into `burrow/words.py`.
 No T7 code is in this repository, so nothing was moved. Whoever builds or

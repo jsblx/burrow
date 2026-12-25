@@ -42,6 +42,11 @@ def _call(command, failed, timeout=30, **values):
     return result.out
 
 
+def key_looks_right(text):
+    """Shape only, assumed. Whatever passes here is also accepted by join."""
+    return re.fullmatch(r"tskey-auth-[!-~]+", text) is not None
+
+
 class TailscaleProvider(Provider):
     def join(self, key):
         # Imported here: config imports this package for its provider list.
