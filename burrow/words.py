@@ -31,6 +31,7 @@ def status_line(label, value):
 
 NOT_SET_UP = "Home internet is not set up yet. Run first-time setup."
 NO_CONNECTION = "No connection. Check the network cable and the router."
+NO_OTHER_DEVICES = "No other devices are linked yet."
 
 START_BROWSER = "Start browser"
 UPDATE_NOW = "Update now"
@@ -109,5 +110,10 @@ FAILED_JOIN = _didnt_work(
 FAILED_STATUS = _didnt_work("the connection could not be checked", _RESTART)
 FAILED_SWITCH = _didnt_work(
     "Home internet could not be turned on or off", _RESTART)
+FAILED_NO_CONNECTION = _didnt_work("there is no connection", _CHECK_NETWORK)
+FAILED_NETWORK_ON = _didnt_work(
+    "the private network could not be turned on", _RESTART)
+FAILED_SWITCH_EVERY = _didnt_work(
+    "Home internet could not be changed for every device", "Try again")
 FAILED_LEAVE = _didnt_work(
     "this device could not be removed", f"{_CHECK_NETWORK}, then try again")

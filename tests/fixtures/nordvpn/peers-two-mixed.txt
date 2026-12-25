@@ -1,0 +1,42 @@
+# assumed format, replace with a real capture
+This device:
+Hostname: owner-alps.nord
+Nickname: -
+IP: 100.64.10.1
+Public Key: AAAAexampledevice=
+OS: linux
+Distribution: Debian GNU/Linux
+
+Local Peers:
+Hostname: owner-andes.nord
+Status: connected
+Nickname: -
+IP: 100.64.10.2
+Public Key: BBBBexamplepeer=
+OS: android
+Allow Incoming Traffic: enabled
+Allow Routing: enabled
+Allow Local Network Access: disabled
+Allow Sending Files: enabled
+Allows Incoming Traffic: enabled
+Allows Routing: disabled
+Allows Local Network Access: disabled
+Allows Sending Files: enabled
+
+Hostname: owner-ural.nord
+Status: connected
+Nickname: -
+IP: 100.64.10.3
+Public Key: BBBBexamplepeer=
+OS: android
+Allow Incoming Traffic: enabled
+Allow Routing: disabled
+Allow Local Network Access: disabled
+Allow Sending Files: enabled
+Allows Incoming Traffic: enabled
+Allows Routing: disabled
+Allows Local Network Access: disabled
+Allows Sending Files: enabled
+
+External Peers:
+[no peers]

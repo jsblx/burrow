@@ -1,0 +1,14 @@
+# assumed format, replace with a real capture
+This device:
+Hostname: owner-alps.nord
+Nickname: -
+IP: 100.64.10.1
+Public Key: AAAAexampledevice=
+OS: linux
+Distribution: Debian GNU/Linux
+
+Local Peers:
+[no peers]
+
+External Peers:
+[no peers]
