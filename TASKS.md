@@ -21,7 +21,7 @@
 | 15 | Operating-system update settings (`burrow/osupdates.py`) | Done |
 | 16 | Status page: `burrow/statuspage.py` (needs 7, 10, 14) | Done; see note below |
 | 17 | Remote browser sessions: `burrow/browser.py` (needs 3, 4, 10) | Done; see note below |
-| 18 | Brief not received yet | Not started |
+| 18 | Service files: systemd units in `system/` and the `watch` command (needs 8, 9, 11, 13, 16, 17) | Done; see note below |
 | 19 | Laptop setup tool, core logic: `burrow/setup_tool.py` (needs 2, 10) | Done |
 | 20 | Brief not received yet | Not started |
 | 21 | Comparison record (`burrow/compare.py`; needs 1, 10) | Done; see note below |
@@ -29,24 +29,28 @@
 Step 10 note: its brief also asks to move the "T7 words" into `burrow/words.py`.
 T7 is step 7, the health model; its words are now in `burrow/words.py`.
 
-Step 11 note: nothing runs `python3 -m burrow first-start` at power-on yet; no
-step so far creates that unit. It is safe to run at every start.
+Step 11 note: `system/burrow-first-start.service` (step 18) runs it at
+power-on.
 
-Step 17 note: `burrow/browser.py` starts and stops `burrow-browser.service` and
-`burrow-viewer.service`, but no step so far creates those two units. Whoever
-does must make the viewer check passwords against the hash in `session.json`
-and call `browser.touch()` while in use, and must have a timer call
-`browser.reap(time.time())`.
+Step 17 note: step 18 added the two units and a timer that calls
+`browser.reap`. Still open: the viewer, chosen on real hardware, must check
+passwords against the hash in `session.json` and call `browser.touch()` while
+in use. No command offers either to an outside program yet.
 
-Step 9 note: `python3 -m burrow checkin` sends one check-in. No step so far
-runs it every hour; whoever creates the system units must add that timer.
+Step 9 note: `system/burrow-checkin.timer` (step 18) sends a check-in hourly.
 
-Step 8 note: `python3 -m burrow light --cycles N` plays N cycles and stops. No
-step so far starts it when the node starts or keeps it running.
+Step 8 note: `system/burrow-light.service` (step 18) starts the light at
+power-on and starts it again whenever it ends.
 
-Step 13 note: nothing calls the restart policy yet. Whoever adds the node's
-timers must call `restart.check(health.evaluate(now), now)` regularly, for
-example every minute.
+Step 13 note: `system/burrow-watch.timer` (step 18) calls the restart policy
+every 5 minutes.
+
+Step 18 note: still open, in no step received so far:
+- nothing copies the units and `browser.env` to the card, enables them, or
+  makes the first `opt/burrow/current` link that they start from;
+- the browser and viewer commands are chosen on real hardware. Their units run
+  as root, as no other user is set up; decide the user when choosing them;
+- the units have not been loaded by a real systemd.
 
 Step 21 note: the brief names the twelve checks but gives no pass rules. The
 rules in `burrow/words.py` (`CHECK_..._RULE`) are a draft for the owner to
@@ -56,14 +60,13 @@ Step 14 note: the brief left open how `update` proves an archive genuine. It
 uses `openssl` with a public key at `etc/burrow/release-key.pem` and a signature
 file `<archive>.sig`; without them every update is refused. The owner still has
 to make the key pair, and no step so far puts the public key on the card.
-`update` and `go-back` only change the links: whichever step creates burrow's
-services must start them from `opt/burrow/current` and restart them afterwards.
+The services (step 18) start from `opt/burrow/current`, and `update` and
+`go-back` start the running ones again.
 
-Step 16 note: nothing starts the status page yet. Whoever creates the system
-units must call `statuspage.serve(host, port)` with the node's private network
-address. "Start browser" gives `browser.start()` the address the request came
-from, so `owner_devices` must hold the owner's device addresses for now (or a
-later step must turn addresses into names). Behind a local forwarder every
+Step 16 note: `system/burrow-status.service` (step 18) serves the page on the
+private network address. "Start browser" gives `browser.start()` the address
+the request came from, so `owner_devices` must hold the owner's device
+addresses for now (or a later step must turn addresses into names). Behind a local forwarder every
 request seems to come from the node itself, and the browser is then refused.
 "Update now" installs the newest file in `var/lib/burrow/incoming/` and leaves
 it there; no step so far puts files there.

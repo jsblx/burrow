@@ -1,0 +1,10 @@
+[Unit]
+Description=burrow: send one check-in
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+Environment=PYTHONPATH=/opt/burrow/current
+ExecStart=/usr/bin/python3 -m burrow checkin
+NoNewPrivileges=true

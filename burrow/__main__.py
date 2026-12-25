@@ -2,8 +2,12 @@ import argparse
 import sys
 import time
 
-from burrow import (__version__, checkin, compare, config, firewall, firststart,
-                    health, light, release, setup_tool, vpn, words)
+from burrow import (__version__, browser, checkin, compare, config, firewall,
+                    firststart, health, light, release, restart, setup_tool,
+                    statuspage, vpn, words)
+from burrow.run import run
+
+_STATUS_PORT = 80
 
 
 def _yes(value):
@@ -156,7 +160,71 @@ def _light(argv, sleep):
 
 def _release(outcome):
     print(outcome.message)
-    return 0 if outcome.ok else 1
+    if not outcome.ok:
+        return 1
+    release.restart_services()
+    return 0
+
+
+def _watch():
+    """The two jobs a timer runs; one that fails does not stop the other."""
+    now = time.time()
+    code = 0
+    # The browser first: a restart may follow at once.
+    try:
+        browser.reap(now)
+    except browser.BrowserError as error:
+        print(error)
+        code = 1
+    restart.check(health.evaluate(now), now)
+    if code == 0:
+        print(words.WORKED)
+    return code
+
+
+def _status_page():
+    """Serve the status page on the private network's address until stopped."""
+    try:
+        address = vpn.get(config.load()["provider"]).status().address
+    except (config.ConfigError, vpn.VpnError) as error:
+        print(error)
+        return 1
+    if not address:
+        # Never serve("") or every address: the home network must not see it.
+        print(words.FAILED_NOT_SET_UP)
+        return 1
+    try:
+        statuspage.serve(address, _STATUS_PORT)
+    except OSError:
+        print(words.FAILED_SHARE)
+        return 1
+    return 0
+
+
+def _browser_check(part):
+    try:
+        browser.command(part)
+    except browser.BrowserError as error:
+        print(error)
+        return 1
+    print(words.WORKED)
+    return 0
+
+
+def _browser_run(part):
+    """Run the configured command and stay until it ends."""
+    try:
+        argv = browser.command(part)
+    except browser.BrowserError as error:
+        print(error)
+        return 1
+    try:
+        code = run(argv, timeout=None, capture=False).code
+    except OSError:
+        print(words.FAILED_BROWSER_START)
+        return 1
+    # Below zero means ended by a signal, which is not an exit code.
+    return code if code >= 0 else 1
 
 
 def _first_start():
@@ -178,6 +246,15 @@ def main(argv, sleep=time.sleep):
         return _checkin()
     if argv == ["first-start"]:
         return _first_start()
+    if argv == ["watch"]:
+        return _watch()
+    if argv == ["status-page"]:
+        return _status_page()
+    if len(argv) == 2 and argv[1] in browser.PARTS:
+        if argv[0] == "browser-check":
+            return _browser_check(argv[1])
+        if argv[0] == "browser-run":
+            return _browser_run(argv[1])
     if len(argv) == 2 and argv[0] == "vpn" and argv[1] in VPN_ACTIONS:
         return _vpn(VPN_ACTIONS[argv[1]])
     if argv[:1] == ["setup"]:

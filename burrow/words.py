@@ -54,7 +54,8 @@ def browser_ready(url, password):
 
 
 USAGE = ("usage: python3 -m burrow version | health | checkin | first-start | "
-         "light --cycles N | "
+         "light --cycles N | watch | status-page | "
+         "browser-run browser|viewer | browser-check browser|viewer | "
          "vpn status|exit-on|exit-off|leave | "
          "firewall --lan <name> --vpn <name> | "
          "setup --dir FOLDER --provider CHOICE --key KEY --node-name NAME "
@@ -247,6 +248,10 @@ FAILED_BROWSER_STOP = _didnt_work(
     "the remote browser could not be stopped and cleared", _RESTART)
 FAILED_BROWSER_SAVE = _didnt_work(
     "the remote browser could not note that it is in use", _RESTART)
+FAILED_BROWSER_COMMAND = _didnt_work(
+    "the remote browser is not set up on this device",
+    "Ask the person who set it up to fill in the file browser.env",
+)
 
 CHECKIN_NOT_SET_UP = f"{WORKED}. Check-in is not set up, so nothing was sent."
 FAILED_CHECKIN = _didnt_work(

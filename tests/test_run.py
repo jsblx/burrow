@@ -72,3 +72,11 @@ def test_timeout():
     assert (result.code, result.out) == (124, "")
     assert "timed out" in result.err
     assert time.monotonic() - start < 30
+
+
+def test_output_that_is_not_captured(capfd):
+    code = ("import sys; print('out'); print('warn', file=sys.stderr); "
+            "sys.exit(3)")
+    assert run([sys.executable, "-c", code], timeout=None,
+               capture=False) == Result(3, "", "")
+    assert capfd.readouterr() == ("out\n", "warn\n")

@@ -1,0 +1,13 @@
+[Unit]
+Description=burrow: set the node up from the card
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+Environment=PYTHONPATH=/opt/burrow/current
+ExecStart=/usr/bin/python3 -m burrow first-start
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

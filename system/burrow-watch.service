@@ -1,0 +1,8 @@
+[Unit]
+Description=burrow: restart policy and browser clean-up
+
+[Service]
+Type=oneshot
+Environment=PYTHONPATH=/opt/burrow/current
+ExecStart=/usr/bin/python3 -m burrow watch
+NoNewPrivileges=true

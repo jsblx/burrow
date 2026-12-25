@@ -1,0 +1,10 @@
+[Unit]
+Description=burrow: check in every hour
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=1h
+Unit=burrow-checkin.service
+
+[Install]
+WantedBy=timers.target

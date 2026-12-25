@@ -1,0 +1,16 @@
+[Unit]
+Description=burrow: the status page, on the private network only
+Wants=network-online.target
+After=network-online.target
+# Until setup is done there is no private address: keep trying.
+StartLimitIntervalSec=0
+
+[Service]
+Environment=PYTHONPATH=/opt/burrow/current
+ExecStart=/usr/bin/python3 -m burrow status-page
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
