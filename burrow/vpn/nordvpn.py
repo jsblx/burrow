@@ -99,6 +99,11 @@ def _listing():
     return _parse(result.out) if result.code == 0 else _Listing()
 
 
+def key_looks_right(text):
+    """Shape only, assumed: 64 hexadecimal characters."""
+    return re.fullmatch(r"[0-9a-fA-F]{64}", text) is not None
+
+
 class NordvpnProvider(Provider):
     def join(self, token):
         if not isinstance(token, str) or not re.fullmatch(r"[!-~]+", token):

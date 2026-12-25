@@ -38,7 +38,9 @@ UPDATE_NOW = "Update now"
 GO_BACK = "Go back"
 
 USAGE = ("usage: python3 -m burrow version | "
-         "vpn status|exit-on|exit-off|leave")
+         "vpn status|exit-on|exit-off|leave | "
+         "setup --dir FOLDER --provider CHOICE --key KEY --node-name NAME "
+         "--timezone ZONE [--checkin-url URL] --label MAIN|SPARE")
 
 # How a good value for a setting looks, to finish failed_setting_wrong.
 RULE_CHOICE = "must be one of the supported choices"
@@ -128,3 +130,55 @@ FAILED_BROWSER_STOP = _didnt_work(
     "the remote browser could not be stopped and cleared", _RESTART)
 FAILED_BROWSER_SAVE = _didnt_work(
     "the remote browser could not note that it is in use", _RESTART)
+
+# The laptop setup tool.
+
+KEY_LOOKS_RIGHT = "The setup key looks right."
+CARD_IS_SAFE = "This card can be used."
+
+
+def card_marker(label):
+    return f"This is the {label} card for {HOME_INTERNET}."
+
+
+_OTHER_CARD = "Take it out and put in a card of 256 GB or less"
+
+FAILED_CARD_SYSTEM = _didnt_work(
+    "this is the disk that this computer runs from",
+    "Put in the card you want to use and choose that instead",
+)
+FAILED_CARD_TOO_BIG = _didnt_work("this card is too big", _OTHER_CARD)
+FAILED_CARD_SIZE_UNKNOWN = _didnt_work(
+    "the size of this card is not known", _OTHER_CARD)
+FAILED_CARD_MISSING = _didnt_work(
+    "the card was not found",
+    "Take the card out, put it in again and try again",
+)
+FAILED_CARD_WRITE = _didnt_work(
+    "the card could not be written",
+    "Take the card out, put it in again and try again. "
+    "If that does not help, use another card",
+)
+FAILED_CARD_REMOVE = _didnt_work(
+    "the card is still in use",
+    "Close any windows that show the card, wait a minute and try again",
+)
+FAILED_LABEL = _didnt_work(
+    "the card label must be MAIN or SPARE", "Choose one of them and try again")
+FAILED_SPARE_NAME = _didnt_work(
+    "the name is too long for the spare card",
+    "Choose a name of at most 24 characters and prepare both cards with it",
+)
+
+STEP_KEY = "Paste the setup key."
+STEP_KEY_WORKED = f"{WORKED}. {KEY_LOOKS_RIGHT}"
+STEP_INSERT_MAIN = "Put the first card in this computer."
+STEP_INSERT_WORKED = f"{WORKED}. {CARD_IS_SAFE}"
+STEP_PREPARE_MAIN = "Prepare the first card as the MAIN card."
+STEP_PREPARE_MAIN_WORKED = f"{WORKED}. The MAIN card is ready."
+STEP_SWAP = ("Take the card out and write MAIN on it. "
+             "Then put the second card in this computer.")
+STEP_PREPARE_SPARE = "Prepare the second card as the SPARE card."
+STEP_PREPARE_SPARE_WORKED = f"{WORKED}. The SPARE card is ready."
+STEP_FINISH = "Take the card out and write SPARE on it."
+STEP_FINISH_WORKED = f"{WORKED}. Both cards are ready."

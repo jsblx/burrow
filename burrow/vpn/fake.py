@@ -6,6 +6,7 @@ The setup key is checked and never stored.
 """
 import json
 import os
+import re
 import tempfile
 
 from burrow import paths, words
@@ -49,6 +50,10 @@ def _joined_state():
     if state.get("joined") is not True:
         raise VpnError(words.FAILED_NOT_SET_UP)
     return state
+
+
+def key_looks_right(text):
+    return re.fullmatch(r"fake-[!-~]+", text) is not None
 
 
 class FakeProvider(Provider):

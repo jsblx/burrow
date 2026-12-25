@@ -1,6 +1,7 @@
+import argparse
 import sys
 
-from burrow import __version__, config, vpn, words
+from burrow import __version__, config, setup_tool, vpn, words
 
 
 def _yes(value):
@@ -39,14 +40,47 @@ def _vpn(action):
     return 0
 
 
+class _Parser(argparse.ArgumentParser):
+    """Leaves the wording of a wrong command line to words.USAGE."""
+
+    def error(self, message):
+        raise ValueError
+
+
+def _setup(argv):
+    parser = _Parser(add_help=False, allow_abbrev=False)
+    for name in ("--dir", "--provider", "--key", "--node-name", "--timezone",
+                 "--label"):
+        parser.add_argument(name, required=True)
+    parser.add_argument("--checkin-url", default="")
+    try:
+        args = parser.parse_args(argv)
+    except ValueError:
+        return _usage()
+    try:
+        setup_tool.prepare(args.dir, args.provider, args.key, args.node_name,
+                           args.timezone, args.checkin_url, args.label)
+    except setup_tool.SetupError as error:
+        print(error)
+        return 1
+    print(words.WORKED)
+    return 0
+
+
+def _usage():
+    print(words.USAGE, file=sys.stderr)
+    return 2
+
+
 def main(argv):
     if argv == ["version"]:
         print(__version__)
         return 0
     if len(argv) == 2 and argv[0] == "vpn" and argv[1] in VPN_ACTIONS:
         return _vpn(VPN_ACTIONS[argv[1]])
-    print(words.USAGE, file=sys.stderr)
-    return 2
+    if argv[:1] == ["setup"]:
+        return _setup(argv[1:])
+    return _usage()
 
 
 if __name__ == "__main__":

@@ -46,7 +46,7 @@ _FIELDS = {
 }
 
 
-def _validated(cfg):
+def validated(cfg):
     """Return a copy of cfg with defaults filled in, or raise ConfigError."""
     if not isinstance(cfg, dict):
         raise ConfigError(words.FAILED_SETTINGS_FIELDS)
@@ -70,12 +70,12 @@ def load():
         raise ConfigError(words.FAILED_SETTINGS_UNREADABLE) from None
     except (ValueError, RecursionError):
         raise ConfigError(words.FAILED_SETTINGS_DAMAGED) from None
-    return _validated(data)
+    return validated(data)
 
 
 def save(cfg):
     """Check cfg, then replace the settings file in one step."""
-    cfg = _validated(cfg)
+    cfg = validated(cfg)
     target = paths.p(_PATH)
     target.parent.mkdir(parents=True, exist_ok=True)
     handle, temp = tempfile.mkstemp(
