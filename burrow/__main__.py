@@ -2,8 +2,8 @@ import argparse
 import sys
 import time
 
-from burrow import (__version__, checkin, compare, config, health, light,
-                    setup_tool, vpn, words)
+from burrow import (__version__, checkin, compare, config, firewall, health,
+                    light, setup_tool, vpn, words)
 
 
 def _yes(value):
@@ -100,6 +100,19 @@ def _compare(action, *args):
     return 0
 
 
+def _firewall(args):
+    options = dict(zip(args[::2], args[1::2]))
+    if len(args) != 4 or set(options) != {"--lan", "--vpn"}:
+        return _usage()
+    try:
+        text = firewall.ruleset(options["--lan"], options["--vpn"])
+    except firewall.FirewallError as error:
+        print(error, file=sys.stderr)
+        return 2
+    sys.stdout.write(text)
+    return 0
+
+
 def _usage():
     print(words.USAGE, file=sys.stderr)
     return 2
@@ -153,6 +166,8 @@ def main(argv, sleep=time.sleep):
         return _vpn(VPN_ACTIONS[argv[1]])
     if argv[:1] == ["setup"]:
         return _setup(argv[1:])
+    if argv[:1] == ["firewall"]:
+        return _firewall(argv[1:])
     if argv[:1] == ["light"]:
         return _light(argv[1:], sleep)
     if argv == ["compare", "pick"]:
