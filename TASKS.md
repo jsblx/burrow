@@ -5,4 +5,5 @@
 | Step | Task | Status |
 |------|------|--------|
 | 1 | Skeleton and test runner | Done |
-| 2-21 | Briefs not received yet | Not started |
+| 2 | Configuration: load and save `etc/burrow/config.json` | Done |
+| 3-21 | Briefs not received yet | Not started |
