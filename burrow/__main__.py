@@ -2,8 +2,8 @@ import argparse
 import sys
 import time
 
-from burrow import (__version__, checkin, compare, config, firewall, health,
-                    light, release, setup_tool, vpn, words)
+from burrow import (__version__, checkin, compare, config, firewall, firststart,
+                    health, light, release, setup_tool, vpn, words)
 
 
 def _yes(value):
@@ -159,6 +159,15 @@ def _release(outcome):
     return 0 if outcome.ok else 1
 
 
+def _first_start():
+    result = firststart.run_first_start()
+    if result in (firststart.ALREADY, words.WORKED):
+        print(words.WORKED)
+        return 0
+    print(result)
+    return 1
+
+
 def main(argv, sleep=time.sleep):
     if argv == ["version"]:
         print(__version__)
@@ -167,6 +176,8 @@ def main(argv, sleep=time.sleep):
         return _health()
     if argv == ["checkin"]:
         return _checkin()
+    if argv == ["first-start"]:
+        return _first_start()
     if len(argv) == 2 and argv[0] == "vpn" and argv[1] in VPN_ACTIONS:
         return _vpn(VPN_ACTIONS[argv[1]])
     if argv[:1] == ["setup"]:

@@ -53,7 +53,7 @@ def browser_ready(url, password):
     return f"{WORKED}. Open {url} and use this password: {password}"
 
 
-USAGE = ("usage: python3 -m burrow version | health | checkin | "
+USAGE = ("usage: python3 -m burrow version | health | checkin | first-start | "
          "light --cycles N | "
          "vpn status|exit-on|exit-off|leave | "
          "firewall --lan <name> --vpn <name> | "
@@ -303,6 +303,15 @@ STEP_PREPARE_SPARE = "Prepare the second card as the SPARE card."
 STEP_PREPARE_SPARE_WORKED = f"{WORKED}. The SPARE card is ready."
 STEP_FINISH = "Take the card out and write SPARE on it."
 STEP_FINISH_WORKED = f"{WORKED}. Both cards are ready."
+
+# First start.
+_PREPARE_AGAIN = "Prepare the card again with the setup tool"
+
+FAILED_SETUP_FILE_MISSING = _didnt_work(
+    "the setup file burrow-setup.json is missing", _PREPARE_AGAIN)
+FAILED_SETUP_FILE_DAMAGED = _didnt_work(
+    "the setup file burrow-setup.json cannot be read", _PREPARE_AGAIN)
+FAILED_SETUP_SAVE = _didnt_work("the setup could not be saved", _RESTART)
 
 # Health problems.
 FAILED_SETUP_UNFINISHED = _didnt_work("setup did not finish", _SET_UP_AGAIN)

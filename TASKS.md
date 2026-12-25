@@ -14,7 +14,7 @@
 | 8 | Light signals: `burrow/light.py` (needs 7) | Done; see note below |
 | 9 | Check-in: `burrow/checkin.py` (needs 7) | Done; see note below |
 | 10 | Plain-words catalogue (needs step 1) | Done; see note below |
-| 11 | Brief not received yet | Not started |
+| 11 | First start: `burrow/firststart.py` (needs 4, 7, 10) | Done; see note below |
 | 12 | Firewall rules, IPv4 and IPv6: `burrow/firewall.py` and the `firewall` command (needs step 2) | Done |
 | 13 | Restart policy: `burrow/restart.py` (needs 7) | Done; see note below |
 | 14 | Releases, Update now and Go back: `burrow/release.py` (needs 3, 7, 10) | Done; see note below |
@@ -28,6 +28,9 @@
 
 Step 10 note: its brief also asks to move the "T7 words" into `burrow/words.py`.
 T7 is step 7, the health model; its words are now in `burrow/words.py`.
+
+Step 11 note: nothing runs `python3 -m burrow first-start` at power-on yet; no
+step so far creates that unit. It is safe to run at every start.
 
 Step 17 note: `burrow/browser.py` starts and stops `burrow-browser.service` and
 `burrow-viewer.service`, but no step so far creates those two units. Whoever
