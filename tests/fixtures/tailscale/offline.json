@@ -1,0 +1,20 @@
+{
+  "Version": "1.90.0",
+  "TUN": true,
+  "BackendState": "Running",
+  "AuthURL": "",
+  "TailscaleIPs": ["100.101.102.103", "fd7a:115c:a1e0::1234:5678"],
+  "Self": {
+    "ID": "nExample1CNTRL",
+    "HostName": "home-1",
+    "DNSName": "home-1.example-net.ts.net.",
+    "OS": "linux",
+    "TailscaleIPs": ["100.101.102.103", "fd7a:115c:a1e0::1234:5678"],
+    "Tags": ["tag:homenode"],
+    "Online": false,
+    "ExitNode": false
+  },
+  "Health": ["Unable to connect to the coordination server."],
+  "MagicDNSSuffix": "example-net.ts.net",
+  "Peer": null
+}
