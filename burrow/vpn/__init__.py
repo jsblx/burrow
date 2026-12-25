@@ -10,6 +10,9 @@ def get(name):
         # Imported here so that reading PROVIDERS loads no provider.
         from burrow.vpn.fake import FakeProvider
         return FakeProvider()
+    if name == "tailscale":
+        from burrow.vpn.tailscale import TailscaleProvider
+        return TailscaleProvider()
     if name in PROVIDERS:
         raise VpnError("This VPN choice is not ready yet. "
                        "Choose another one in the settings.")

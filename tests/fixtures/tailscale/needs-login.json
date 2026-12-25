@@ -1,0 +1,20 @@
+{
+  "Version": "1.90.0",
+  "TUN": true,
+  "BackendState": "NeedsLogin",
+  "AuthURL": "",
+  "TailscaleIPs": null,
+  "Self": {
+    "ID": "",
+    "HostName": "home-1",
+    "DNSName": "",
+    "OS": "linux",
+    "TailscaleIPs": null,
+    "Online": false,
+    "ExitNode": false,
+    "ExitNodeOption": false
+  },
+  "Health": ["You are logged out."],
+  "MagicDNSSuffix": "",
+  "Peer": null
+}

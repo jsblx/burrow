@@ -126,7 +126,8 @@ def test_unknown_provider(name):
 
 
 @pytest.mark.parametrize(
-    "name", [name for name in vpn.PROVIDERS if name != "fake"])
+    "name",
+    [name for name in vpn.PROVIDERS if name not in ("fake", "tailscale")])
 def test_provider_not_built_yet(name):
     with pytest.raises(vpn.VpnError, match="not ready"):
         vpn.get(name)
@@ -155,7 +156,7 @@ def test_commands():
     assert result.stderr == ""
 
 
-@pytest.mark.parametrize("settings", [None, "tailscale"])
+@pytest.mark.parametrize("settings", [None, "nordvpn"])
 def test_command_failure_is_plain(root, settings):
     if settings:
         config.save({**SETTINGS, "provider": settings})
