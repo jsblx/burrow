@@ -14,7 +14,9 @@
 | 8 | Light signals: `burrow/light.py` (needs 7) | Done; see note below |
 | 9 | Check-in: `burrow/checkin.py` (needs 7) | Done; see note below |
 | 10 | Plain-words catalogue (needs step 1) | Done; see note below |
-| 11-14 | Briefs not received yet | Not started |
+| 11-12 | Briefs not received yet | Not started |
+| 13 | Restart policy: `burrow/restart.py` (needs 7) | Done; see note below |
+| 14 | Brief not received yet | Not started |
 | 15 | Operating-system update settings (`burrow/osupdates.py`) | Done |
 | 16 | Brief not received yet | Not started |
 | 17 | Remote browser sessions: `burrow/browser.py` (needs 3, 4, 10) | Done; see note below |
@@ -36,3 +38,7 @@ runs it every hour; whoever creates the system units must add that timer.
 
 Step 8 note: `python3 -m burrow light --cycles N` plays N cycles and stops. No
 step so far starts it when the node starts or keeps it running.
+
+Step 13 note: nothing calls the restart policy yet. Whoever adds the node's
+timers must call `restart.check(health.evaluate(now), now)` regularly, for
+example every minute.
