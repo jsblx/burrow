@@ -1,0 +1,30 @@
+table inet burrow
+delete table inet burrow
+
+table inet burrow {
+	chain input {
+		type filter hook input priority filter; policy drop;
+		iifname "lo" accept
+		ct state established,related accept
+		iifname "vpn0" accept
+		iifname "eth0" meta nfproto ipv4 tcp dport 22 accept
+		iifname "eth0" ip6 saddr { fc00::/7, fe80::/10 } tcp dport 22 accept
+		iifname "eth0" ip6 hoplimit 255 icmpv6 type { nd-router-advert, nd-neighbor-solicit, nd-neighbor-advert } accept
+		iifname "eth0" ip6 saddr fe80::/10 icmpv6 type mld-listener-query accept
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+		iifname "vpn0" ip daddr { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16, 100.64.0.0/10 } drop
+		iifname "vpn0" ip6 daddr { fc00::/7, fe80::/10, ff00::/8 } drop
+		iifname "vpn0" meta nfproto ipv6 rt ip6 nexthop != fe80::/10 drop
+		ct state established,related accept
+		iifname "vpn0" oifname "eth0" meta nfproto ipv4 accept
+		iifname "vpn0" oifname "eth0" ip6 daddr 2000::/3 accept
+	}
+
+	chain postrouting {
+		type nat hook postrouting priority srcnat; policy accept;
+		oifname "eth0" masquerade
+	}
+}

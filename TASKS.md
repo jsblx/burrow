@@ -14,7 +14,8 @@
 | 8 | Light signals: `burrow/light.py` (needs 7) | Done; see note below |
 | 9 | Check-in: `burrow/checkin.py` (needs 7) | Done; see note below |
 | 10 | Plain-words catalogue (needs step 1) | Done; see note below |
-| 11-12 | Briefs not received yet | Not started |
+| 11 | Brief not received yet | Not started |
+| 12 | Firewall rules, IPv4 and IPv6: `burrow/firewall.py` and the `firewall` command (needs step 2) | Done |
 | 13 | Restart policy: `burrow/restart.py` (needs 7) | Done; see note below |
 | 14 | Brief not received yet | Not started |
 | 15 | Operating-system update settings (`burrow/osupdates.py`) | Done |

@@ -44,6 +44,7 @@ GO_BACK = "Go back"
 USAGE = ("usage: python3 -m burrow version | health | checkin | "
          "light --cycles N | "
          "vpn status|exit-on|exit-off|leave | "
+         "firewall --lan <name> --vpn <name> | "
          "setup --dir FOLDER --provider CHOICE --key KEY --node-name NAME "
          "--timezone ZONE [--checkin-url URL] --label MAIN|SPARE | "
          "compare record CHOICE NUMBER yes|no NOTE [--taps COUNT] | "
@@ -153,6 +154,19 @@ def failed_setting_missing(name):
 def failed_setting_wrong(name, rule):
     return _didnt_work(f"the setting '{name}' {rule}", _SET_UP_AGAIN)
 
+
+def failed_connection_name(which):
+    return _didnt_work(
+        f"the {which} connection name must be letters (a-z, A-Z), "
+        "digits, '-' or '_'",
+        "Correct the name and try again",
+    )
+
+
+FAILED_SAME_CONNECTION = _didnt_work(
+    "the lan and vpn connection names must be different",
+    "Correct one of them and try again",
+)
 
 FAILED_CHOICE_NOT_READY = _didnt_work(
     "this VPN choice is not ready yet", _OTHER_CHOICE)
