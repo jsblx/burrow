@@ -1,2 +1,6 @@
 __pycache__/
 .pytest_cache/
+*.pem
+burrow-setup.json
+session.json
+compare.json

@@ -1,4 +1,4 @@
-# assumed format, replace with a real capture
+# assumed format, replace with a real capture that has all personal values changed
 This device:
 Hostname: owner-alps.nord
 Nickname: -

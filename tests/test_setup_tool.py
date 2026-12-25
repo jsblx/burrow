@@ -17,7 +17,7 @@ GOOD = {
     "provider": "fake",
     "key": "fake-secret",
     "node_name": "home-1",
-    "timezone": "Europe/Helsinki",
+    "timezone": "UTC",
     "checkin_url": "https://example.invalid/ping",
     "label": "MAIN",
 }
@@ -131,7 +131,7 @@ def test_prepare_main(card):
         "provider": "fake",
         "key": "fake-secret",
         "node_name": "home-1",
-        "timezone": "Europe/Helsinki",
+        "timezone": "UTC",
         "checkin_url": "https://example.invalid/ping",
     }
     marker = (card / "BURROW-MAIN.txt").read_text(encoding="utf-8")
@@ -257,7 +257,7 @@ def cli(*args, cwd=REPO):
 
 
 ARGS = ("--provider", "fake", "--key", "fake-secret", "--node-name", "home-1",
-        "--timezone", "Europe/Helsinki")
+        "--timezone", "UTC")
 
 
 def test_command(card):

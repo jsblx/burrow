@@ -12,7 +12,7 @@ through it. See [docs/design.md](docs/design.md).
     python3 -m burrow vpn exit-off     # turn Home internet off
     python3 -m burrow vpn leave        # remove this node from the VPN
     python3 -m burrow setup --dir <mounted card> --provider fake \
-        --key <setup key> --node-name home-1 --timezone Europe/Helsinki \
+        --key <setup key> --node-name home-1 --timezone UTC \
         [--checkin-url https://...] --label MAIN|SPARE
     sh tests/run.sh                    # run the tests (needs pytest)
 
@@ -29,4 +29,7 @@ device use Home internet and blocks it from the rest of the home network.
 write a disk image, and it does not check that the folder is a card.
 
 Paths are taken under `BURROW_ROOT` (default `/`); when it is set, `setup`
-takes a folder outside it as a path under it. Task record: [TASKS.md](TASKS.md).
+takes a folder outside it as a path under it.
+
+Releases of burrow are signed with a key pair. Make the key pair outside this
+project folder, so that the private key can never be published with the project.

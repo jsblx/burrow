@@ -32,7 +32,7 @@ def tools(tmp_path, monkeypatch):
     """An empty directory that is the whole PATH: no real tool can be run."""
     monkeypatch.setenv("BURROW_ROOT", str(tmp_path / "root"))
     config.save({"provider": "tailscale", "node_name": "home-1",
-                 "timezone": "Europe/Helsinki", "checkin_url": ""})
+                 "timezone": "UTC", "checkin_url": ""})
     directory = tmp_path / "bin"
     directory.mkdir()
     monkeypatch.setenv("PATH", str(directory))

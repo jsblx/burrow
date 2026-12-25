@@ -118,7 +118,7 @@ def command(monkeypatch, tmp_path):
     def run(url=URL, state="working", ok=True):
         if url is not None:
             config.save({"provider": "fake", "node_name": "home-1",
-                         "timezone": "Europe/Helsinki", "checkin_url": url})
+                         "timezone": "UTC", "checkin_url": url})
         outcome["ok"] = ok
         monkeypatch.setattr(health, "evaluate", lambda now: node(state))
         return __main__.main(["checkin"])

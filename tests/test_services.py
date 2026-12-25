@@ -56,7 +56,7 @@ def logged(tmp_path, name):
 
 def join_node(owner_devices=()):
     config.save({"provider": "fake", "node_name": "home-1",
-                 "timezone": "Europe/Helsinki", "checkin_url": "",
+                 "timezone": "UTC", "checkin_url": "",
                  "owner_devices": list(owner_devices)})
     vpn.get("fake").join("fake-key")
 
@@ -243,7 +243,7 @@ def test_status_page_waits_for_setup(served, capsys):
     assert __main__.main(["status-page"]) == 1
     assert capsys.readouterr().out == words.FAILED_SETTINGS_MISSING + "\n"
     config.save({"provider": "fake", "node_name": "home-1",
-                 "timezone": "Europe/Helsinki", "checkin_url": ""})
+                 "timezone": "UTC", "checkin_url": ""})
     assert __main__.main(["status-page"]) == 1
     assert capsys.readouterr().out == words.FAILED_NOT_SET_UP + "\n"
     assert served == []

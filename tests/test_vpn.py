@@ -12,7 +12,7 @@ REPO = Path(__file__).resolve().parent.parent
 SETTINGS = {
     "provider": "fake",
     "node_name": "home-1",
-    "timezone": "Europe/Helsinki",
+    "timezone": "UTC",
     "checkin_url": "",
 }
 
