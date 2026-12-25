@@ -1,0 +1,15 @@
+[Unit]
+Description=burrow: show the health on the board's light
+# Never give up starting it again.
+StartLimitIntervalSec=0
+
+[Service]
+Environment=PYTHONPATH=/opt/burrow/current
+# The command ends after this many cycles and is then started again.
+ExecStart=/usr/bin/python3 -m burrow light --cycles 100000
+Restart=always
+RestartSec=1
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

@@ -20,6 +20,11 @@ _HOME = "opt/burrow"
 _KEY = "etc/burrow/release-key.pem"
 _INCOMING = "var/lib/burrow/incoming"
 _KEEP = 3
+# The services that stay running, so keep the old code until started again.
+_SERVICES = ("burrow-light.service", "burrow-status.service")
+_UNIT_FOLDER = "etc/systemd/system"
+# Long enough for the status page to say how it went before it is stopped.
+_RESTART_DELAY = 10
 _CHECK_TIMEOUT = 120
 # No leading dot: those names are for work folders in releases/.
 _VERSION = re.compile(r"[0-9A-Za-z][0-9A-Za-z.+-]{0,63}")
@@ -100,6 +105,24 @@ def go_back():
             pass
         return Outcome(False, words.FAILED_GO_BACK)
     return Outcome(True, words.WORKED)
+
+
+def restart_services():
+    """Shortly, start the running services again from the release now in use.
+
+    Does nothing where the services are not installed. A failure is not
+    reported: the switch itself worked, and a restart of the node does it too.
+    """
+    units = [name for name in _SERVICES
+             if paths.p(_UNIT_FOLDER, name).exists()]
+    if not units:
+        return
+    try:
+        run(["systemd-run", f"--on-active={_RESTART_DELAY}",
+             "--timer-property=AccuracySec=1s",
+             "systemctl", "try-restart", *units])
+    except OSError:
+        pass
 
 
 def installed():

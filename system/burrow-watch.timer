@@ -1,0 +1,10 @@
+[Unit]
+Description=burrow: watch the node every 5 minutes
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=5min
+Unit=burrow-watch.service
+
+[Install]
+WantedBy=timers.target

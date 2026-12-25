@@ -72,11 +72,17 @@ def _update(requester):
     archive = release.incoming()
     if archive is None:
         return Outcome(False, words.FAILED_UPDATE_MISSING)
-    return release.install(archive)
+    return _switched(release.install(archive))
 
 
 def _go_back(requester):
-    return release.go_back()
+    return _switched(release.go_back())
+
+
+def _switched(outcome):
+    if outcome.ok:
+        release.restart_services()
+    return outcome
 
 
 # Each action gets the address the press came from and returns an Outcome.

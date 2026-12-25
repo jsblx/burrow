@@ -1,0 +1,14 @@
+# A template: the real browser command is chosen on real hardware and written
+# in /etc/burrow/browser.env (see browser.env beside this file). burrow starts
+# and stops this unit itself, so it is not enabled at power-on.
+[Unit]
+Description=burrow: remote browser, the browser
+
+[Service]
+Environment=PYTHONPATH=/opt/burrow/current
+# Without a command, "Start browser" says that it did not work.
+ExecStartPre=/usr/bin/python3 -m burrow browser-check browser
+ExecStart=/usr/bin/python3 -m burrow browser-run browser
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true

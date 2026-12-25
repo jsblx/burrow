@@ -10,6 +10,7 @@ import hashlib
 import json
 import os
 import secrets
+import shlex
 import shutil
 import string
 import tempfile
@@ -24,6 +25,9 @@ IDLE_SECONDS = 1800
 _PROFILE = "var/lib/burrow/browser/profile"
 _SESSION = "var/lib/burrow/browser/session.json"
 _LOCK = "var/lib/burrow/browser.lock"
+_COMMANDS = "etc/burrow/browser.env"
+# The part of the remote browser -> its line in browser.env.
+PARTS = {"browser": "BROWSER_COMMAND", "viewer": "VIEWER_COMMAND"}
 _UNITS = ("burrow-browser.service", "burrow-viewer.service")
 _ALPHABET = string.ascii_letters + string.digits
 _PASSWORD_LENGTH = 20
@@ -89,6 +93,27 @@ def stop():
     """Stop the browser and delete everything the session left."""
     with _locked(words.FAILED_BROWSER_STOP):
         _stop()
+
+
+def command(part):
+    """Return the argv that browser.env gives for a part from PARTS.
+
+    A line is NAME=command; quotes group words, as in a shell, but no shell
+    runs it. Raises BrowserError if there is no command or no such program.
+    """
+    try:
+        lines = paths.p(_COMMANDS).read_text(encoding="utf-8").splitlines()
+        found = {}
+        for line in lines:
+            name, equals, value = line.strip().partition("=")
+            if equals:
+                found[name] = value
+        argv = shlex.split(found.get(PARTS[part], ""))
+    except (OSError, ValueError):
+        argv = []
+    if not argv or shutil.which(argv[0]) is None:
+        raise BrowserError(words.FAILED_BROWSER_COMMAND)
+    return argv
 
 
 def _start(provider):
