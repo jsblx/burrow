@@ -24,6 +24,10 @@ NO = "no"
 ON = "on"
 OFF = "off"
 
+# The health of the node when nothing is wrong; problems are FAILED_... below.
+STARTING = "Starting"
+WORKING = "Working"
+
 
 def status_line(label, value):
     return f"{label}: {value}"
@@ -37,7 +41,7 @@ START_BROWSER = "Start browser"
 UPDATE_NOW = "Update now"
 GO_BACK = "Go back"
 
-USAGE = ("usage: python3 -m burrow version | "
+USAGE = ("usage: python3 -m burrow version | health | "
          "vpn status|exit-on|exit-off|leave | "
          "setup --dir FOLDER --provider CHOICE --key KEY --node-name NAME "
          "--timezone ZONE [--checkin-url URL] --label MAIN|SPARE")
@@ -112,7 +116,6 @@ FAILED_JOIN = _didnt_work(
 FAILED_STATUS = _didnt_work("the connection could not be checked", _RESTART)
 FAILED_SWITCH = _didnt_work(
     "Home internet could not be turned on or off", _RESTART)
-FAILED_NO_CONNECTION = _didnt_work("there is no connection", _CHECK_NETWORK)
 FAILED_NETWORK_ON = _didnt_work(
     "the private network could not be turned on", _RESTART)
 FAILED_SWITCH_EVERY = _didnt_work(
@@ -182,3 +185,13 @@ STEP_PREPARE_SPARE = "Prepare the second card as the SPARE card."
 STEP_PREPARE_SPARE_WORKED = f"{WORKED}. The SPARE card is ready."
 STEP_FINISH = "Take the card out and write SPARE on it."
 STEP_FINISH_WORKED = f"{WORKED}. Both cards are ready."
+
+# Health problems.
+FAILED_SETUP_UNFINISHED = _didnt_work("setup did not finish", _SET_UP_AGAIN)
+FAILED_NOT_SIGNED_IN = _didnt_work(
+    "not signed in",
+    "Restart the device. If that does not help, set it up again",
+)
+FAILED_NO_CONNECTION = _didnt_work("no connection", _CHECK_NETWORK)
+FAILED_EXIT_OFF = _didnt_work(
+    "Home internet is switched off on the box", "Switch it on again")
