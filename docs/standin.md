@@ -1,28 +1,3 @@
-# Note for README.md, the command list
-
-Add after the `setup` command and its paragraph (replaces nothing):
-
-    python3 -m burrow standin --root <dir> [--provider CHOICE]   # a node in one folder
-
-`standin` sets up a whole node inside `<dir>` and says how it is; `CHOICE` is
-`fake` unless given. See [docs/standin.md](docs/standin.md).
-
-# Note for docs/design.md, section "Parts"
-
-Replace the "stand-in harness" bullet with:
-
-- stand-in harness: `python3 -m burrow standin --root <dir> [--provider ...]`
-  makes the folders, writes the setup file with the setup tool, runs first
-  start and prints the health. Once set up, it only prints the health. It
-  refuses `/`, and a folder set up with another choice. `fake` needs no key;
-  the others ask for it, so that it is not typed on the command line. The
-  twelve comparison checks used to pick a provider are recorded with
-  `compare record`. See `docs/standin.md`.
-
-# Note for a new page, docs/standin.md
-
-Everything below this line is the page.
-
 # The stand-in: trying burrow without a Pi
 
 The stand-in is a whole node kept in one folder.
